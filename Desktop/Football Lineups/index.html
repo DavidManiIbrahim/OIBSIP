@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3efe5" />
+    <title>Matchday — Squad Board</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Matchday home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>matchday<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Team room</span>
+        </div>
+        <span class="topbar-season">SQUAD PLANNER</span>
+      </header>
+
+      <main>
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR TEAM, YOUR CALL</p>
+            <h1 id="page-title">Who's on the <span>team sheet?</span></h1>
+            <p class="page-description">Pick your starters, get them on the pitch, and keep the bench close.</p>
+          </div>
+          <div class="match-pill">
+            <span class="match-pill-icon" aria-hidden="true">◷</span>
+            <span><strong>TEAM SHEET</strong><br />Ready when you are</span>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Squad statistics">
+          <article class="stat-card stat-card-total">
+            <div class="stat-topline"><span class="stat-label">IN THE SQUAD</span><span class="stat-icon">◉</span></div>
+            <div class="stat-value" id="total-count">0</div>
+            <div class="stat-foot">Players on the team sheet</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-topline"><span class="stat-label">STARTING</span><span class="stat-icon starter-icon">↗</span></div>
+            <div class="stat-value" id="starter-count">0</div>
+            <div class="stat-foot">Out there from the start</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-topline"><span class="stat-label">ON THE BENCH</span><span class="stat-icon sub-icon">↔</span></div>
+            <div class="stat-value" id="sub-count">0</div>
+            <div class="stat-foot">Ready if called on</div>
+          </article>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="squad-panel" aria-labelledby="squad-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow section-eyebrow">THE TEAM SHEET</p>
+                <h2 id="squad-title">Your lineup <span class="heading-count" id="heading-count">00</span></h2>
+              </div>
+              <span class="board-badge"><span aria-hidden="true">✦</span> STARTING XI</span>
+            </div>
+
+            <div class="team-group">
+              <div class="group-heading">
+                <div class="group-title-wrap"><span class="group-indicator starter-indicator"></span><h3>Starting XI</h3><span class="group-count" id="starter-group-count">0</span></div>
+                <span class="group-caption">DRAG JERSEYS TO MOVE THEM</span>
+              </div>
+              <div class="pitch-field" id="starter-list" aria-label="Starting lineup arranged by position">
+                <div class="pitch-markings" aria-hidden="true">
+                  <div class="pitch-center-line"></div>
+                  <div class="pitch-center-circle"></div>
+                  <div class="pitch-box pitch-box-top"></div>
+                  <div class="pitch-box pitch-box-bottom"></div>
+                </div>
+                <div class="pitch-player-layer" id="pitch-players"></div>
+              </div>
+              <p class="pitch-empty" id="pitch-empty" hidden>No starters on the pitch yet. Add a player as a Starter to build your lineup.</p>
+            </div>
+
+            <div class="team-group sub-group">
+              <div class="group-heading">
+                <div class="group-title-wrap"><span class="group-indicator sub-indicator"></span><h3>Substitutes</h3><span class="group-count" id="sub-group-count">0</span></div>
+                <span class="group-caption">ON THE BENCH</span>
+              </div>
+              <div class="player-list" id="sub-list" aria-live="polite"></div>
+            </div>
+            <p class="panel-note"><span aria-hidden="true">✳</span> A good team is built together.</p>
+          </section>
+
+          <aside class="form-panel" aria-labelledby="form-title">
+            <div class="form-heading">
+              <span class="form-icon" aria-hidden="true">＋</span>
+              <div>              <p class="eyebrow section-eyebrow">MAKE IT YOURS</p><h2 id="form-title">Add a player</h2></div>
+            </div>
+            <p class="form-description">Got someone in mind? Add their details and give them a spot.</p>
+
+            <form id="player-form">
+              <label class="field-label" for="player-name">Player name</label>
+              <input id="player-name" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="40" autocomplete="off" required />
+
+              <label class="field-label" for="player-position">Position</label>
+              <div class="select-wrap">
+                <select id="player-position" name="position" required>
+                  <option value="" disabled selected>Select a position</option>
+                  <option value="Goalkeeper">Goalkeeper</option>
+                  <optgroup label="Defence">
+                    <option value="Center Back">Center Back</option>
+                    <option value="Left Back">Left Back</option>
+                    <option value="Right Back">Right Back</option>
+                  </optgroup>
+                  <optgroup label="Midfield">
+                    <option value="Defensive Midfield">Defensive Midfield</option>
+                    <option value="Center Midfield">Center Midfield</option>
+                    <option value="Attacking Midfield">Attacking Midfield</option>
+                  </optgroup>
+                  <optgroup label="Attack">
+                    <option value="Right Wing">Right Wing</option>
+                    <option value="Left Wing">Left Wing</option>
+                    <option value="Striker">Striker</option>
+                  </optgroup>
+                </select>
+                <span aria-hidden="true">⌄</span>
+              </div>
+
+              <div class="field-row">
+                <div class="number-field">
+                  <label class="field-label" for="player-number">Jersey number</label>
+                  <input id="player-number" name="number" type="number" placeholder="00" min="1" max="99" required />
+                </div>
+                <div class="status-field">
+                  <label class="field-label" for="player-status">Role</label>
+                  <div class="select-wrap">
+                    <select id="player-status" name="status" required>
+                      <option value="Starter">Starter</option>
+                      <option value="Sub">Sub</option>
+                    </select>
+                    <span aria-hidden="true">⌄</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="submit-button" type="submit"><span>Add player</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+              <p class="form-hint"><span aria-hidden="true">ⓘ</span> Pick a unique shirt number from 1 to 99.</p>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="form-footer"><span class="footer-star" aria-hidden="true">✳</span><span>A good team is built together.</span></div>
+          </aside>
+        </div>
+      </main>
+      <footer class="page-footer"><span>MADE FOR MATCHDAY</span><span>PLAY AS ONE <span aria-hidden="true">✳</span></span></footer>
+    </div>
+  </body>
+</html>
