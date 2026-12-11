@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Calculator — style.css
+   Theme tokens, layout (CSS Grid keypad), button variants and feedback states
+   ========================================================================== */
+
+:root {
+  --bg-start: #0b1120;
+  --bg-end: #1e1b4b;
+  --panel: #111a2e;
+  --panel-border: rgba(148, 163, 184, 0.12);
+  --display-bg: rgba(2, 6, 23, 0.55);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  --btn-num: #1e293b;
+  --btn-num-text: #f8fafc;
+
+  --btn-op: #38bdf8;
+  --btn-op-text: #03172a;
+
+  --btn-util: #334155;
+  --btn-util-text: #e2e8f0;
+
+  --btn-clear: #f43f5e;
+  --btn-clear-text: #ffffff;
+
+  --btn-equals-start: #6366f1;
+  --btn-equals-end: #8b5cf6;
+  --btn-equals-text: #ffffff;
+
+  --error: #fda4af;
+  --focus-ring: #facc15;
+
+  --gap: 12px;
+  --radius-btn: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(14, 165, 233, 0.18), transparent 45%),
+    linear-gradient(160deg, var(--bg-start), var(--bg-end));
+  background-color: var(--bg-start);
+}
+
+/* ---------- Calculator shell ---------- */
+
+.calculator {
+  width: min(100%, 360px);
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+/* ---------- Display ---------- */
+
+.display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 132px;
+  margin-bottom: 18px;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background: var(--display-bg);
+  overflow: hidden;
+  position: relative;
+}
+
+.expression {
+  min-height: 1.4em;
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-align: right;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.expression::-webkit-scrollbar {
+  display: none;
+}
+
+.result {
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  transition: font-size 0.15s ease;
+}
+
+/* Font size steps keep long numbers on one line */
+.result[data-size="lg"] { font-size: 3.2rem; }
+.result[data-size="md"] { font-size: 2.5rem; }
+.result[data-size="sm"] { font-size: 2rem; }
+.result[data-size="xs"] { font-size: 1.6rem; }
+.result[data-size="error"] {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--error);
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* ---------- Keypad (CSS Grid) ---------- */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(60px, 16vw, 76px);
+  gap: var(--gap);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-btn);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 0.08s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* Hover feedback */
+.btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* Pressed feedback: mouse, touch and keyboard (.is-pressed) */
+.btn:active,
+.btn.is-pressed {
+  transform: scale(0.94);
+  filter: brightness(0.92);
+}
+
+/* Keyboard focus */
+.btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Number buttons */
+.btn--num {
+  background: var(--btn-num);
+  color: var(--btn-num-text);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn--num:hover {
+  background: #263449;
+}
+
+/* Operator buttons (+ − × ÷) */
+.btn--op {
+  background: var(--btn-op);
+  color: var(--btn-op-text);
+  font-size: 1.75rem;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Utility button (⌫) */
+.btn--util {
+  background: var(--btn-util);
+  color: var(--btn-util-text);
+  font-size: 1.35rem;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Clear button (C) */
+.btn--clear {
+  background: var(--btn-clear);
+  color: var(--btn-clear-text);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Equals button spans two grid rows */
+.btn--equals {
+  grid-row: span 2;
+  background: linear-gradient(160deg, var(--btn-equals-start), var(--btn-equals-end));
+  color: var(--btn-equals-text);
+  font-size: 2rem;
+  box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.7);
+}
+
+/* Zero spans two columns */
+.btn--zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 30px;
+}
+
+/* ---------- Hint ---------- */
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 380px) {
+  body {
+    padding: 10px;
+  }
+
+  .calculator {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  :root {
+    --gap: 9px;
+  }
+
+  .display {
+    min-height: 112px;
+    padding: 12px;
+  }
+
+  .result[data-size="lg"] { font-size: 2.6rem; }
+  .result[data-size="md"] { font-size: 2.1rem; }
+  .result[data-size="sm"] { font-size: 1.7rem; }
+
+  .btn {
+    font-size: 1.3rem;
+  }
+
+  .btn--op {
+    font-size: 1.5rem;
+  }
+
+  .btn--equals {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .result {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .btn.is-pressed {
+    transform: none;
+  }
+}
+
+/* ---------- History ---------- */
+
+.display-bar {
+  position: relative;
+  z-index: 3;
+  margin-bottom: auto;
+}
+
+.history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.history-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.history-toggle:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.history-toggle:focus-visible,
+.history-clear:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.history-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 14px 14px;
+  background: var(--panel);
+  border-radius: inherit;
+}
+
+.history-panel[hidden] {
+  display: none;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.history-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.history-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--btn-clear);
+  cursor: pointer;
+}
+
+.history-clear svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.history-clear:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.history-clear:disabled {
+  color: var(--text-muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.history-clear:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--display-bg);
+}
+
+.history-expression {
+  max-width: 100%;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-result {
+  max-width: 100%;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-empty {
+  padding: 10px 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted);
+  list-style: none;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-page="auth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure login and registration built with HTML, CSS and vanilla JavaScript.">
+  <title>Sign In | SecureAuth</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <header class="auth-header">
+        <h1 id="auth-title">Log in</h1>
+        <p class="subtitle" id="auth-subtitle">Sign in to continue to your dashboard.</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Choose login or registration">
+        <button type="button" class="tab is-active" id="tab-login" role="tab"
+                aria-selected="true" aria-controls="login-form" tabindex="0" data-mode="login">Login</button>
+        <button type="button" class="tab" id="tab-register" role="tab"
+                aria-selected="false" aria-controls="register-form" tabindex="-1" data-mode="register">Register</button>
+      </div>
+
+      <!-- Notice shown when the browser cannot run Web Crypto (forms are disabled) -->
+      <div class="alert alert-error" id="crypto-alert" role="alert" hidden>
+        This browser cannot run the secure password hashing this page needs. Open the page from
+        <strong>localhost</strong> or over <strong>HTTPS</strong> in a modern browser.
+      </div>
+
+      <!-- ============ LOGIN FORM ============ -->
+      <form id="login-form" class="auth-form panel" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="alert alert-error" id="login-alert" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="login-identifier">Username or email</label>
+          <input id="login-identifier" name="identifier" type="text" autocomplete="username"
+                 spellcheck="false" autocapitalize="none" required>
+          <p class="field-error" id="login-identifier-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="toggle-password" data-toggle="login-password"
+                    aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="field-error" id="login-password-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Log in</button>
+
+        <p class="switch-text">
+          New here?
+          <button type="button" class="link-btn" data-mode="register">Create an account</button>
+        </p>
+      </form>
+
+      <!-- ============ REGISTER FORM ============ -->
+      <form id="register-form" class="auth-form panel" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+        <div class="alert alert-error" id="register-alert" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="reg-fullname">Full name</label>
+          <input id="reg-fullname" name="fullName" type="text" autocomplete="name" required>
+          <p class="field-error" id="reg-fullname-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="reg-username">Username</label>
+          <input id="reg-username" name="username" type="text" autocomplete="username"
+                 spellcheck="false" autocapitalize="none" required>
+          <p class="field-error" id="reg-username-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email"
+                 spellcheck="false" autocapitalize="none" required>
+          <p class="field-error" id="reg-email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <div class="input-wrap">
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required
+                   aria-describedby="password-rules">
+            <button type="button" class="toggle-password" data-toggle="reg-password"
+                    aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <ul class="rules" id="password-rules">
+            <li id="rule-length">At least 8 characters</li>
+            <li id="rule-number">At least one number</li>
+          </ul>
+          <p class="field-error" id="reg-password-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="reg-confirm">Confirm password</label>
+          <div class="input-wrap">
+            <input id="reg-confirm" name="confirmPassword" type="password" autocomplete="new-password" required>
+            <button type="button" class="toggle-password" data-toggle="reg-confirm"
+                    aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="field-error" id="reg-confirm-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="register-submit">Create account</button>
+
+        <p class="switch-text">
+          Already registered?
+          <button type="button" class="link-btn" data-mode="login">Log in</button>
+        </p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

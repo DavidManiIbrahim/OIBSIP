@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>To-Do List</h1>
+    </header>
+
+    <section class="add-section" aria-label="Add a task">
+      <form id="add-form" class="add-form" autocomplete="off">
+        <label for="task-input" class="visually-hidden">Task</label>
+        <input
+          type="text"
+          id="task-input"
+          class="text-input"
+          placeholder="Add a task"
+          maxlength="200"
+          aria-describedby="add-warning"
+        >
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+      <p id="add-warning" class="warning" role="alert" hidden>
+        Enter some text before adding a task.
+      </p>
+    </section>
+
+    <main class="board">
+      <section class="column" aria-labelledby="pending-heading">
+        <div class="column-header">
+          <h2 id="pending-heading">Pending</h2>
+          <span class="count-badge" id="pending-count" aria-live="polite">0</span>
+        </div>
+        <ul class="task-list" id="pending-list"></ul>
+        <p class="empty-state" id="pending-empty">No pending tasks. Add one above.</p>
+      </section>
+
+      <section class="column" aria-labelledby="completed-heading">
+        <div class="column-header">
+          <h2 id="completed-heading">Completed</h2>
+          <span class="count-badge count-done" id="completed-count" aria-live="polite">0</span>
+        </div>
+        <ul class="task-list" id="completed-list"></ul>
+        <p class="empty-state" id="completed-empty" hidden>No completed tasks yet.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
